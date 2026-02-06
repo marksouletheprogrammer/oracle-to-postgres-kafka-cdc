@@ -6,6 +6,8 @@ services:
     build:
       context: ./oracle
       dockerfile: Dockerfile
+      args:
+        ORACLE_INSTALLER: ${ORACLE_INSTALLER:-LINUX.ARM64_1919000_db_home.zip}
     container_name: oracle-source
     environment:
       - ORACLE_PWD=${ORACLE_PASSWORD}

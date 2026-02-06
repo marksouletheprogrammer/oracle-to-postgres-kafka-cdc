@@ -1,5 +1,8 @@
 FROM oraclelinux:8-slim
 
+# Build argument for Oracle installer filename (ARM64 or x86_64)
+ARG ORACLE_INSTALLER=LINUX.ARM64_1919000_db_home.zip
+
 # Environment variables
 ENV ORACLE_BASE=/opt/oracle \
     ORACLE_HOME=/opt/oracle/product/19c/dbhome_1 \
@@ -25,16 +28,16 @@ RUN mkdir -p /opt/oracle/oradata && \
     chown -R oracle:oinstall /opt/oracle && \
     chmod -R 775 /opt/oracle
 
-# Copy Oracle 19c installation files
-COPY --chown=oracle:oinstall LINUX.ARM64_1919000_db_home.zip /tmp/
+# Copy Oracle 19c installation files (filename from build arg)
+COPY --chown=oracle:oinstall ${ORACLE_INSTALLER} /tmp/oracle_installer.zip
 
 # Switch to oracle user
 USER oracle
 
 # Install Oracle Database
 WORKDIR $ORACLE_HOME
-RUN unzip -q /tmp/LINUX.ARM64_1919000_db_home.zip && \
-    rm /tmp/LINUX.ARM64_1919000_db_home.zip
+RUN unzip -q /tmp/oracle_installer.zip && \
+    rm /tmp/oracle_installer.zip
 
 RUN ./runInstaller -ignorePrereq -waitforcompletion -silent \
         -responseFile $ORACLE_HOME/install/response/db_install.rsp \

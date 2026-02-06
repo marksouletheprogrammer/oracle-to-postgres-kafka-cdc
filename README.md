@@ -21,20 +21,45 @@ PostgreSQL Database (customers table)
 - Docker + Docker Compose (any distribution).
 - `curl` and `jq` for scripts (optional but recommended)
 
-### Oracle 19c ARM64 Download Required
+### Oracle 19c Download Required
 
-**Apple Silicon users:** You must download Oracle 19c for ARM64 before building the Docker image.
+You must download the Oracle 19c installer for your architecture before building the Docker image.
+
+#### For ARM64 (Apple Silicon - M1/M2/M3/M4)
 
 1. Go to [Oracle Database 19c ARM64 Downloads](https://www.oracle.com/database/technologies/oracle19c-linux-arm64-downloads.html)
 2. Accept the license agreement
 3. Download: **Oracle Database 19c (19.19) for Linux ARM (aarch64)**
-   - File: `LINUX.ARM64_1919000_db_home.zip` (~3.2 GB)
+   - **Exact File:** `LINUX.ARM64_1919000_db_home.zip` (~3.2 GB)
+   - **Verify SHA256** checksum from download page
 4. Place the downloaded file in the `oracle/` directory:
    ```bash
    mv ~/Downloads/LINUX.ARM64_1919000_db_home.zip oracle/
    ```
+5. The `.env` file is already configured for ARM64 (default):
+   ```
+   ORACLE_INSTALLER=LINUX.ARM64_1919000_db_home.zip
+   ```
 
-**Why Oracle 19c?** Oracle 23ai Free has database creation bugs on ARM64. Oracle 19c ARM64 is stable and fully functional on Apple Silicon.
+#### For x86_64 (Intel/AMD)
+
+1. Go to [Oracle Database Software Downloads](https://www.oracle.com/database/technologies/oracle-database-software-downloads.html)
+2. Navigate to Oracle Database 19c section
+3. Accept the license agreement
+4. Download: **Oracle Database 19c (19.3.0.0.0) for Linux x86-64**
+   - **Exact File:** `LINUX.X64_193000_db_home.zip` (~3.0 GB)
+   - **Verify SHA256** checksum from download page
+5. Place the downloaded file in the `oracle/` directory:
+   ```bash
+   mv ~/Downloads/LINUX.X64_193000_db_home.zip oracle/
+   ```
+6. Update the `.env` file to specify x86_64:
+   ```bash
+   # Edit .env file and change:
+   ORACLE_INSTALLER=LINUX.X64_193000_db_home.zip
+   ```
+
+**Why Oracle 19c?** Oracle 23ai Free has database creation bugs on ARM64. Oracle 19c is stable and fully functional on both architectures.
 
 ## Quick Start
 
